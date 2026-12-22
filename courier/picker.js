@@ -1,6 +1,6 @@
 // Подбор вакансий: берёт объявления из списка на странице и показывает подходящие
 (() => {
-  const form = document.querySelector('.picker'), out = form.querySelector('.found'), kk = document.documentElement.lang === 'kk', t = (a, b) => kk ? b : a
+  const form = document.querySelector('.picker'), out = form?.querySelector('.found'), kk = document.documentElement.lang === 'kk', t = (a, b) => kk ? b : a
   const show = () => {
     const slug = form.city.value, mode = form.mode.value, row = document.querySelector('.joblist .row[data-city="' + slug + '"]')
     if (!row) return
@@ -23,11 +23,13 @@
       out.append(a)
     }
   }
-  form.addEventListener('change', show)
-  form.addEventListener('submit', e => e.preventDefault())
-  show()
+  if (form) {
+    form.addEventListener('change', show)
+    form.addEventListener('submit', e => e.preventDefault())
+    show()
+  }
   // На телефоне кнопка анкеты остаётся под рукой, когда главная кнопка ушла с экрана
-  const main = document.querySelector('.hero .go'), end = document.querySelector('.end .go'), bar = document.createElement('div')
+  const main = document.querySelector('.hero .go, .plain .go'), end = document.querySelector('.end .go'), bar = document.createElement('div')
   bar.className = 'stick'
   const copy = main.cloneNode(true)
   copy.classList.add('copy')
