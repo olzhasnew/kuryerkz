@@ -36,7 +36,7 @@ ${city?`<section class="local"><h2>${t('Первый маршрут '+loc,loc+' 
 <div class="calc">${[t('Пробег, км','Жол, км'),t('Расход, л/100 км','Шығын, л/100 км'),t('Цена литра, ₸','Литр бағасы, ₸')].map((x,i)=>`<label>${x}<input type="number" step="any" min="0" max="10000" inputmode="decimal" value="${[45,8,220][i]}"></label>`).join('')}<output aria-live="polite">792 ₸</output></div></section>
 <section id="faq"><h2>${t('Частые вопросы','Жиі қойылатын сұрақтар')}</h2>${faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section>
 <section class="end"><h2>${t('Готовы начать?','Бастауға дайынсыз ба?')}</h2>${go(form)}<small>${disclaimer}</small></section></main>
-<footer><b>KuryerKZ</b> 18+ ${t('не является сайтом Яндекса. ИП SP500 — официальный партнёр сервиса «Яндекс Еда». Доступность регистрации и способы доставки уточняйте в анкете.','Яндекске тиесілі емес. SP500 ЖК — «Яндекс Еда» сервисінің ресми серіктесі. Тіркелу мүмкіндігі мен жеткізу тәсілдерін сауалнамадан тексеріңіз.')}</footer></body></html>`)
+<footer><b>KuryerKZ</b> ${t('не является сайтом Яндекса. ИП SP500 — официальный партнёр сервиса «Яндекс Еда». Доступность регистрации и способы доставки уточняйте в анкете.','Яндекске тиесілі емес. SP500 ЖК — «Яндекс Еда» сервисінің ресми серіктесі. Тіркелу мүмкіндігі мен жеткізу тәсілдерін сауалнамадан тексеріңіз.')} 18+</footer></body></html>`)
 }
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>')
