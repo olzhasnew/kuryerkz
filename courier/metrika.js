@@ -1,3 +1,17 @@
+// Посетителям из рекламы подставляем ссылку той же кампании из кабинета партнёра.
+// Новую метку сначала создайте в partners-app.yandex.kz, затем добавьте сюда.
+const campaigns = ['kuryerkz_direct_almaty']
+let campaign = new URLSearchParams(location.search).get('utm_campaign')
+try {
+  if (campaigns.includes(campaign)) sessionStorage.campaign = campaign
+  else campaign = sessionStorage.campaign
+} catch {}
+if (campaigns.includes(campaign)) for (const a of document.querySelectorAll('a[href^="https://reg.eda.yandex.kz/"]')) {
+  const url = new URL(a.href)
+  url.searchParams.set('utm_campaign', campaign)
+  a.href = url
+}
+
 // Яндекс Метрика 115273996. Цели: form (анкета), vacancy (вакансии), book (книга)
 window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments) }
 ym.l = Date.now()
