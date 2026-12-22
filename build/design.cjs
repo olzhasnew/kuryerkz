@@ -68,9 +68,14 @@ for (const k of [0, 1]) for (const city of [null, ...rows]) {
   const nav = '<nav><a href="#jobs">' + t('Вакансии', 'Бос орындар') + '</a><a href="' + home + '#video">' + t('Книга', 'Кітап') + '</a><a href="' + home + '#cost">' + t('Калькулятор', 'Калькулятор') + '</a><a href="#faq">' + t('Вопросы', 'Сұрақтар') + '</a></nav>'
   const towns = '<nav class="towns" id="cities" aria-label="' + t('Города', 'Қалалар') + '">' + rows.map(c => '<a href="' + root + c[0] + '/"' + (c === city ? ' aria-current="page"' : '') + '>' + name(c) + '</a>').join('') + '</nav>'
 
+  const partners = '<section class="partners" aria-labelledby="partners"><h2 id="partners">' + t('Партнёрские сайты', 'Серіктес сайттар') + '</h2><ul>' + [
+    ['https://scoreverge.com/ru/english-course', 'ScoreVerge', t('Бесплатные курсы английского для начинающих, без регистрации', 'Ағылшын тілін бастаушыларға арналған тегін курстар, тіркеусіз. Сайт орыс тілінде')],
+    ['https://jolbil.com/' + (k ? 'kk/' : ''), 'JolBil', t('Тесты по ПДД Казахстана, первые 10 вопросов без регистрации', 'Қазақстанның жол қозғалысы ережелері бойынша тесттер, алғашқы 10 сұрақ тіркеусіз')]
+  ].map(x => '<li><a href="' + x[0] + '" target="_blank" rel="noopener">' + x[1] + icon('arrow') + '</a><span>' + x[2] + '</span></li>').join('') + '</ul></section>'
+
   s = s.replace(/<nav>.*?<\/nav>/s, () => nav)
     .replace(/<main>.*<\/main>/s, () => main)
-    .replace(/<footer>.*<\/footer>/s, () => '<footer>' + towns + '<p>' + footer + '</p></footer>')
+    .replace(/<footer>.*<\/footer>/s, () => '<footer>' + towns + partners + '<p>' + footer + '</p></footer>')
     .replace(/<link rel="stylesheet" href="\/(book|helper)\.css">/g, '')
     .replace('<link rel="stylesheet" href="/site.css">', '<meta name="theme-color" content="#0f3d30"><link rel="preload" href="/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/helper.css">')
     .replace('<script defer src="/metrika.js">', '<script defer src="/picker.js"></script><script defer src="/metrika.js">')
