@@ -6,6 +6,7 @@
 - `courier.cjs`, `build/`, `jobs.json`, `area.json` — исходники страниц
 - Сборка: `node build.cjs`. Не запускайте отдельно `courier.cjs`: он сотрёт вакансии и книгу
 - Книга: `python3 book/build.py`
+- Первый экран: подбор города и транспорта с доходом (`picker` в `build/design.cjs`, логика в `courier/picker.js`)
 - Внешний вид: `build/design.cjs` (вёрстка), `courier/site.css`, `courier/helper.css`; подбор вакансий: `courier/picker.js`; иконки: Lucide, лицензия ISC
 - Средний доход: `income.json`, меняется каждый месяц. Обновить: `python3 -I build/income.py файл.docx "январь 2027 года" "2027 жылғы қаңтар"`, затем `node build.cjs`
 - Номер WhatsApp: `build/design.cjs` (`wa.me`, два места) и `courier/helper.js`

@@ -1,41 +1,51 @@
 // Подбор вакансий: берёт объявления из списка на странице и показывает подходящие
 (() => {
-  const form = document.querySelector('.picker'), out = form?.querySelector('.found'), kk = document.documentElement.lang === 'kk', t = (a, b) => kk ? b : a
-  const main = document.querySelector('.hero .go, .plain .go')
-  const show = () => {
-    const slug = form.city.value, mode = form.mode.value, row = document.querySelector('.joblist .row[data-city="' + slug + '"]')
+  const form = document.querySelector('.picker'), kk = document.documentElement.lang === 'kk', t = (a, b) => kk ? b : a
+  const ads = document.querySelector('.ads'), out = ads?.querySelector('.found'), main = document.querySelector('.hero .go, .plain .go')
+  const ways = ['foot', 'bike', 'moped', 'car'], calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const n = x => String(x).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
+  const el = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls })
+
+  // Доход: один город или все, один способ или разброс
+  const pay = () => {
+    const way = ways.indexOf(form.mode.value), box = form.querySelector('.pay'), sum = box.querySelector('b')
+    const all = (form.city.value ? [form.city.selectedOptions[0]] : [...form.city.options].slice(1)).map(o => o.dataset.pay.split(',').map(Number))
+    const some = all.flatMap(r => way < 0 ? r : r[way]).filter(Boolean), known = some.length ? some : all.flat().filter(Boolean)
+    const low = Math.min(...known), top = Math.max(...known), text = '≈ ' + (low === top ? '' : n(low) + '–') + n(top) + ' ₸'
+    const how = some.length && way >= 0 ? [t(' пешком', ', жаяу'), t(' на велосипеде', ', велосипедпен'), t(' на мотоцикле', ', мотоциклмен'), t(' на машине', ', көлікпен')][way] : ''
+    box.querySelector('span').textContent = t('в час в среднем', 'сағатына орташа') + how + ', ' + form.dataset.month
+    if (sum.textContent === text) return
+    sum.textContent = text
+    if (!calm.matches) sum.animate([{ opacity: 0, transform: 'translateY(.3em)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' })
+  }
+
+  const jobs = () => {
+    const slug = form.city.value, mode = form.mode.value, row = document.querySelector('.joblist .row[data-city="' + slug + '"]'), city = form.city.selectedOptions[0].text
+    ads.hidden = !row
     if (!row) return
     const all = [...row.querySelectorAll('.links a')], fit = all.filter(a => !mode || /any/.test(a.dataset.modes) || a.dataset.modes.split(' ').includes(mode))
-    const links = document.createElement('span')
-    links.className = 'links'
+    const links = el('span', '', 'links'), page = (kk ? '/kk/' : '/') + slug + '/', here = location.pathname === page
     links.append(...(fit.length ? fit : all).map(a => a.cloneNode(true)))
-    const apply = main.cloneNode(true), or = document.createElement('p')
-    or.textContent = t('Или откликнитесь на вакансию:', 'Немесе хабарландыруға жауап беріңіз:')
-    const rate = form.city.selectedOptions[0].dataset.pay.split(',').map(Number), way = ['foot', 'bike', 'moped', 'car'].indexOf(mode), known = rate.filter(Boolean)
-    const pay = document.createElement('p'), sum = document.createElement('b'), n = x => x.toLocaleString('ru-RU') + ' ₸', one = way >= 0 && rate[way]
-    pay.className = 'pay'
-    sum.textContent = t('Около ', 'Шамамен ') + (one ? n(one) : Math.min(...known).toLocaleString('ru-RU') + '–' + n(Math.max(...known)))
-    pay.append(sum, t(' в час в среднем', ' сағатына орташа есеппен') + (one ? [t(' пешком', ', жаяу'), t(' на велосипеде', ', велосипедпен'), t(' на мотоцикле', ', мотоциклмен'), t(' на машине', ', көлікпен')][way] : '') + ', ' + form.dataset.month)
-    out.replaceChildren(pay, apply, or, links)
-    if (!fit.length) {
-      const p = document.createElement('p')
-      p.textContent = t('Для этого способа отдельного объявления нет. Можно заполнить анкету или посмотреть все вакансии города:', 'Бұл тәсілге бөлек хабарландыру жоқ. Сауалнаманы толтырыңыз немесе қаланың барлық бос орындарын қараңыз:')
-      or.replaceWith(p)
-    }
-    const page = (kk ? '/kk/' : '/') + slug + '/'
-    if (location.pathname !== page) {
-      const a = document.createElement('a')
-      a.href = page
-      a.className = 'more'
-      a.textContent = t('Подробнее о работе: ', 'Жұмыс туралы толығырақ: ') + form.city.selectedOptions[0].text
-      out.append(a)
-    }
+    out.replaceChildren(links)
+    if (!fit.length) out.prepend(el('p', t('Для этого способа отдельного объявления нет. Можно заполнить анкету или посмотреть все вакансии города:', 'Бұл тәсілге бөлек хабарландыру жоқ. Сауалнаманы толтырыңыз немесе қаланың барлық бос орындарын қараңыз:')))
+    if (!here) out.append(Object.assign(el('a', t('Подробнее о работе: ', 'Жұмыс туралы толығырақ: ') + city, 'more'), { href: page }))
+    ads.querySelector('h2').textContent = t('Вакансии: ', 'Бос орындар: ') + city
   }
+
   if (form) {
-    form.addEventListener('change', show)
+    const wa = form.querySelector('.wa'), base = wa.href.split('%3A%20')[0] + '%3A%20'
+    form.addEventListener('change', () => {
+      pay()
+      jobs()
+      wa.href = base + encodeURIComponent(form.city.value ? form.city.selectedOptions[0].text : '')
+      for (const r of document.querySelectorAll('.income tr[data-city]')) r.classList.toggle('on', r.dataset.city === form.city.value)
+    })
     form.addEventListener('submit', e => e.preventDefault())
-    show()
   }
+  // Пункт «Вакансии» сразу раскрывает список
+  document.addEventListener('click', e => {
+    if (e.target.closest('a[href="#jobs"]')) document.querySelector('#jobs details')?.setAttribute('open', '')
+  })
   // На телефоне кнопка анкеты остаётся под рукой, когда главная кнопка ушла с экрана
   const end = document.querySelector('.end .go'), bar = document.createElement('div')
   bar.className = 'stick'
