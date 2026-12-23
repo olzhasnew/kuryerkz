@@ -14,7 +14,7 @@
     const rate = form.city.selectedOptions[0].dataset.pay.split(',').map(Number), way = ['foot', 'bike', 'moped', 'car'].indexOf(mode), known = rate.filter(Boolean)
     const pay = document.createElement('p'), sum = document.createElement('b'), n = x => x.toLocaleString('ru-RU') + ' ₸', one = way >= 0 && rate[way]
     pay.className = 'pay'
-    sum.textContent = one ? n(one) : Math.min(...known).toLocaleString('ru-RU') + '–' + n(Math.max(...known))
+    sum.textContent = t('Около ', 'Шамамен ') + (one ? n(one) : Math.min(...known).toLocaleString('ru-RU') + '–' + n(Math.max(...known)))
     pay.append(sum, t(' в час в среднем', ' сағатына орташа есеппен') + (one ? [t(' пешком', ', жаяу'), t(' на велосипеде', ', велосипедпен'), t(' на мотоцикле', ', мотоциклмен'), t(' на машине', ', көлікпен')][way] : '') + ', ' + form.dataset.month)
     out.replaceChildren(pay, apply, or, links)
     if (!fit.length) {
