@@ -11,7 +11,12 @@
     links.append(...(fit.length ? fit : all).map(a => a.cloneNode(true)))
     const apply = main.cloneNode(true), or = document.createElement('p')
     or.textContent = t('Или откликнитесь на вакансию:', 'Немесе хабарландыруға жауап беріңіз:')
-    out.replaceChildren(apply, or, links)
+    const rate = form.city.selectedOptions[0].dataset.pay.split(',').map(Number), way = ['foot', 'bike', 'moped', 'car'].indexOf(mode), known = rate.filter(Boolean)
+    const pay = document.createElement('p'), sum = document.createElement('b'), n = x => x.toLocaleString('ru-RU') + ' ₸', one = way >= 0 && rate[way]
+    pay.className = 'pay'
+    sum.textContent = one ? n(one) : Math.min(...known).toLocaleString('ru-RU') + '–' + n(Math.max(...known))
+    pay.append(sum, t(' в час в среднем', ' сағатына орташа есеппен') + (one ? [t(' пешком', ', жаяу'), t(' на велосипеде', ', велосипедпен'), t(' на мотоцикле', ', мотоциклмен'), t(' на машине', ', көлікпен')][way] : '') + ', ' + form.dataset.month)
+    out.replaceChildren(pay, apply, or, links)
     if (!fit.length) {
       const p = document.createElement('p')
       p.textContent = t('Для этого способа отдельного объявления нет. Можно заполнить анкету или посмотреть все вакансии города:', 'Бұл тәсілге бөлек хабарландыру жоқ. Сауалнаманы толтырыңыз немесе қаланың барлық бос орындарын қараңыз:')

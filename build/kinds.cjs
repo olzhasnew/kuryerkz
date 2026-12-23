@@ -1,5 +1,6 @@
 // Страницы по способу доставки, описания и карта сайта. Основа — готовая главная страница.
-const f = require('fs'), jobs = require('../jobs.json')
+const f = require('fs'), jobs = require('../jobs.json'), income = require('../income.json')
+const way = { 'peshiy-kurer': 0, 'kurer-na-mopede': 2, avtokurer: 3 }, money = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const rows = f.readFileSync('courier.cjs', 'utf8').split('const rows=`')[1].split('`')[0].split('\n').map(x => x.split('|'))
 const base = 'https://kuryerkz.com', icon = n => '<i class="ic ic-' + n + '" aria-hidden="true"></i>'
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
@@ -72,10 +73,10 @@ for (const k of [0, 1]) {
     const x = both[k], path = root + slug + '/', name = x.title.split(':')[0]
     const cities = rows.filter(c => jobs.some(j => j[0] === c[1] && has[slug].includes(j[2])))
     // В строке города оставляем только объявления, где этот способ назван прямо
-    const list = cities.map(c => { const own = jobs.filter(j => j[0] === c[1]), html = rowsHtml[c[0]], links = [...html.matchAll(/<a rel="sponsored noopener".*?<\/a>/gs)].map(m => m[0]); return html.replace(/<span class="links">.*$/s, '<span class="links">' + links.filter((_, i) => has[slug].includes(own[i][2])).join('') + '</span></div>') }).join('')
+    const list = cities.map(c => { const own = jobs.filter(j => j[0] === c[1]), html = rowsHtml[c[0]], links = [...html.matchAll(/<a rel="sponsored noopener".*?<\/a>/gs)].map(m => m[0]); const n = income.hour[c[1]][way[slug]]; return html.replace('</b>', (n ? '<small>≈ ' + money(n) + t(' ₸ в час', ' ₸ сағатына') + '</small>' : '') + '</b>').replace(/<span class="links">.*$/s, '<span class="links">' + links.filter((_, i) => has[slug].includes(own[i][2])).join('') + '</span></div>') }).join('')
     const cost = slug === 'avtokurer' ? home.match(/<section id="cost">.*?<\/section>/s)[0] : ''
     const main = '<main><section class="plain hero-plain"><nav class="crumbs" aria-label="' + t('Путь', 'Жол') + '"><a href="' + root + '">KuryerKZ</a> / <span>' + name + '</span></nav><h1>' + x.h + '</h1><p>' + x.lead + '</p>' + go + note + '</section>' + cost.replace('<section id="cost">', '<section id="cost" class="after">') +
-      '<section id="jobs"><h2>' + x.list + '</h2><div class="joblist">' + list + '</div></section>' +
+      '<section id="jobs"><h2>' + x.list + '</h2>' + home.match(/<section class="income".*?<\/h2>(<p>.*?<\/p>)/s)[1] + '<div class="joblist">' + list + '</div></section>' +
       home.match(/<section class="perks">.*?<\/section>/s)[0] + home.match(/<section class="start">.*?<\/section>/s)[0] + '<section><h2>' + x.h2 + '</h2><ul class="steps">' + x.steps.map(s => '<li>' + s + '</li>').join('') + '</ul></section>' +
       '<section id="faq"><div><h2>' + t('Вопросы', 'Сұрақтар') + '</h2><p><a href="' + root + '#faq">' + t('Все вопросы: документы, выплаты, страховка', 'Барлық сұрақтар: құжаттар, төлемдер, сақтандыру') + '</a></p></div><div class="list">' + x.qa.map(([q, a]) => '<details><summary>' + q + icon('chevron') + '</summary><p>' + a + '</p></details>').join('') + '</div></section>' +
       home.match(/<section class="kinds">.*?<\/section>/s)[0].replace(new RegExp('<a href="' + path + '">.*?</a>', 's'), '') + home.match(/<section class="end">.*?<\/section>/s)[0] + '</main>'
