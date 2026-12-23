@@ -66,7 +66,7 @@ function head(s, k, o) {
 const urls = []
 for (const k of [0, 1]) {
   const t = (a, b) => k ? b : a, root = k ? '/kk/' : '/', homeFile = 'courier' + root + 'index.html', home = f.readFileSync(homeFile, 'utf8')
-  const go = home.match(/<a class="go .*?<\/a>/s)[0], note = home.match(/<small>.*?<\/small>/s)[0]
+  const go = home.match(/<div class="acts">.*?<\/div>/s)[0], note = home.match(/<small>.*?<\/small>/s)[0]
   const rowsHtml = Object.fromEntries([...home.matchAll(/<div class="row" data-city="([^"]+)">.*?<\/span><\/div>/gs)].map(m => [m[1], m[0]]))
   for (const [slug, both] of Object.entries(text)) {
     const x = both[k], path = root + slug + '/', name = x.title.split(':')[0]

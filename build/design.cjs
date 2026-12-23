@@ -34,6 +34,8 @@ for (const k of [0, 1]) for (const city of [null, ...rows]) {
   const hero = need(/<section class="hero">.*?<\/section>/s, 'hero')[0]
   const h1 = hero.match(/<h1>(.*?)<\/h1>/s)[1].replace(/<\/?em>/g, ''), go = clean(hero.match(/<a class="go .*?<\/a>/s)[0]), note = '<small><b>18+</b> ' + t('ИП SP500 — официальный партнёр сервиса «Яндекс Еда». Анкета на сайте Яндекса, ссылка партнёрская: автор сайта может получить вознаграждение.', 'SP500 ЖК — «Яндекс Еда» сервисінің ресми серіктесі. Сауалнама Яндекс сайтында, сілтеме серіктестік: сайт авторы сыйақы алуы мүмкін.') + '</small>', img = hero.match(/<img[^>]*>/)[0]
 
+  // WhatsApp работодателя. Город подставляется в текст сообщения
+  const wa = '<a class="wa" rel="noopener" target="_blank" href="https://wa.me/77000851025?text=' + encodeURIComponent(t('Здравствуйте! Хочу стать курьером. Мой город: ', 'Сәлеметсіз бе! Курьер болғым келеді. Қалам: ') + (city ? name(city) : '')) + '">' + icon('message') + t('Спросить в WhatsApp', 'WhatsApp-та сұрау') + '</a>'
   const row = c => '<div class="row" data-city="' + c[0] + '"><b>' + (c === city ? name(c) : '<a class="town" href="' + root + c[0] + '/">' + name(c) + '</a>') + '</b><span class="links">' +
     jobs.filter(j => j[0] === c[1]).map(([, site, type, url]) => '<a rel="sponsored noopener" data-modes="' + types[type][0] + '" href="' + url + '"><strong>' + t(site, site.replace('Работа', 'Жұмыс')) + '</strong> <span>' + types[type][k ? 2 : 1] + '</span>' + icon('arrow') + '</a>').join('') + '</span></div>'
 
@@ -65,7 +67,7 @@ for (const k of [0, 1]) for (const city of [null, ...rows]) {
       '</div></section>'
   }
   const why = '<section class="perks"><div><h2>' + t('Что вы получаете', 'Сізге не беріледі') + '</h2><p>' + t('Так указано в объявлениях партнёра на Kaspi Работа. Условия своего города проверьте при оформлении.', 'Серіктестің Kaspi Жұмыс хабарландыруларында осылай көрсетілген. Тіркелу кезінде өз қалаңыздың шарттарын тексеріңіз.') + '</p></div><dl>' + perks.map(x => '<div><dt>' + x[k ? 2 : 0] + '</dt><dd>' + x[k ? 3 : 1] + '</dd></div>').join('') + '</dl></section>'
-  const how = '<section class="start"><h2>' + t('Как начать', 'Қалай бастау керек') + '</h2><ol>' + start.map(x => '<li><h3>' + x[k ? 2 : 0] + '</h3><p>' + x[k ? 3 : 1] + '</p></li>').join('') + '</ol>' + go + '</section>'
+  const how = '<section class="start"><h2>' + t('Как начать', 'Қалай бастау керек') + '</h2><ol>' + start.map(x => '<li><h3>' + x[k ? 2 : 0] + '</h3><p>' + x[k ? 3 : 1] + '</p></li>').join('') + '</ol><div class="acts">' + go + wa + '</div></section>'
   let faq = city ? own : clean(block('faq')).replace('<section id="faq">', '<section id="faq"><div>').replace('</h2>', '</h2><p>' + t('Не нашли ответ? Спросите помощника в углу экрана.', 'Жауап таппадыңыз ба? Экран бұрышындағы көмекшіден сұраңыз.') + '</p></div><div class="list">').replace('</section>', '</div></section>').replace(/<\/summary>/g, icon('chevron') + '</summary>')
   if (!city) {
     const strip = x => x.replace(/<i class="ic[^>]*><\/i>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim()
@@ -79,10 +81,10 @@ for (const k of [0, 1]) for (const city of [null, ...rows]) {
     faq = faq.replace(/<div class="list">.*<\/div>/s, () => '<div class="list">' + top.map(i => all[i]).join('') + '<details class="rest"><summary>' + t('Ещё ' + (all.length - top.length) + ' вопросов', 'Тағы ' + (all.length - top.length) + ' сұрақ') + icon('chevron') + '</summary>' + all.filter((_, i) => !top.includes(i)).join('') + '</details></div>')
   }
   const cost = clean(block('cost')), video = clean(block('video'))
-  const end = clean(need(/<section class="end">.*?<\/section>/s, 'end')[0])
+  const end = clean(need(/<section class="end">.*?<\/section>/s, 'end')[0]).replace(/<a class="go .*?<\/a>/s, m => '<div class="acts">' + m + wa + '</div>')
   const footer = need(/<footer>(.*?)<\/footer>/s, 'footer')[1]
 
-  const main = '<main><section class="hero"><div class="lead">' + (city ? '<nav class="crumbs" aria-label="' + t('Путь', 'Жол') + '"><a href="' + root + '">KuryerKZ</a> / <span>' + name(city) + '</span></nav>' : '') + '<h1>' + h1 + '</h1><p>' + t('Выплаты каждую неделю, слоты от 2–3 часов, опыт не нужен. Доставляйте пешком, на велосипеде, мопеде или машине.', 'Төлем апта сайын, слоттар 2–3 сағаттан, тәжірибе қажет емес. Жаяу, велосипедпен, мопедпен немесе көлікпен жеткізіңіз.') + '</p>' + go + note + '</div>' + img + '</section>' +
+  const main = '<main><section class="hero"><div class="lead">' + (city ? '<nav class="crumbs" aria-label="' + t('Путь', 'Жол') + '"><a href="' + root + '">KuryerKZ</a> / <span>' + name(city) + '</span></nav>' : '') + '<h1>' + h1 + '</h1><p>' + t('Выплаты каждую неделю, слоты от 2–3 часов, опыт не нужен. Доставляйте пешком, на велосипеде, мопеде или машине.', 'Төлем апта сайын, слоттар 2–3 сағаттан, тәжірибе қажет емес. Жаяу, велосипедпен, мопедпен немесе көлікпен жеткізіңіз.') + '</p>' + '<div class="acts">' + go + wa + '</div>' + note + '</div>' + img + '</section>' +
     picker + why + how + (city ? list + local : '') + (city ? '<section class="kit"><h2>' + t('Перед первой сменой', 'Алғашқы ауысым алдында') + '</h2><p>' + t('В книге на 17 страницах собраны документы, правила доставки и учёт расходов.', '17 беттік кітапта құжаттар, жеткізу ережелері және шығын есебі бар.') + '</p><p class="links"><a href="/kuryerkz.pdf" download><strong>' + t('Скачать книгу', 'Кітапты жүктеу') + '</strong> <span>PDF</span>' + icon('download') + '</a>' + kinds.map(x => '<a href="' + root + x[0] + '/"><strong>' + t(x[1], x[2]) + '</strong></a>').join('') + '</p></section>' : faq + list + kindsBlock(k, root) + video + cost) + (city ? faq : '') + end + '</main>'
   const home = city ? root : ''
   const nav = '<nav><a href="#jobs">' + t('Вакансии', 'Бос орындар') + '</a><a href="' + home + '#video">' + t('Книга', 'Кітап') + '</a><a href="' + home + '#cost">' + t('Калькулятор', 'Калькулятор') + '</a><a href="#faq">' + t('Вопросы', 'Сұрақтар') + '</a></nav>'
@@ -95,7 +97,7 @@ for (const k of [0, 1]) for (const city of [null, ...rows]) {
 
   s = s.replace(/<nav>.*?<\/nav>/s, () => nav)
     .replace(/<main>.*<\/main>/s, () => main.replace(/(\d)–(\d+) (час|минут|сағат)/g, '$1\u2060–\u2060$2\u00a0$3'))
-    .replace(/<footer>.*<\/footer>/s, () => '<footer>' + towns + partners + '<p>' + footer + '</p></footer>')
+    .replace(/<footer>.*<\/footer>/s, () => '<footer>' + towns + partners + '<p>' + t('Вопросы о работе: ', 'Жұмыс туралы сұрақтар: ') + '<a href="https://wa.me/77000851025" target="_blank" rel="noopener">WhatsApp +7 700 085 10 25</a></p><p>' + footer + '</p></footer>')
     .replace(/<link rel="stylesheet" href="\/(book|helper)\.css">/g, '')
     .replace('<link rel="stylesheet" href="/site.css">', '<meta name="theme-color" content="#0f3d30"><link rel="preload" href="/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/helper.css">')
     .replace('<script defer src="/metrika.js">', '<script defer src="/picker.js"></script><script defer src="/metrika.js">')

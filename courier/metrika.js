@@ -12,7 +12,7 @@ if (campaigns.includes(campaign)) for (const a of document.querySelectorAll('a[h
   a.href = url
 }
 
-// Яндекс Метрика 115273996. Цели: form (анкета), vacancy (вакансии), book (книга)
+// Яндекс Метрика 115273996. Цели: form (анкета), vacancy (вакансии), book (книга), whatsapp
 window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments) }
 ym.l = Date.now()
 const tag = document.createElement('script')
@@ -25,6 +25,7 @@ document.addEventListener('click', e => {
   if (!a) return
   const goal = a.hostname === 'reg.eda.yandex.kz' ? 'form'
     : /(^|\.)hh\.kz$|^jumys\.kaspi\.kz$/.test(a.hostname) ? 'vacancy'
+    : a.hostname === 'wa.me' ? 'whatsapp'
     : a.pathname === '/kuryerkz.pdf' ? 'book' : ''
   if (goal) ym(115273996, 'reachGoal', goal, { place: a.closest('section,form,.stick,#helpK,footer')?.className || 'other' })
 })

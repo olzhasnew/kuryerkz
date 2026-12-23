@@ -130,3 +130,5 @@ main>.start{padding-block:clamp(44px,5vw,72px);background:var(--mist)}.start ol{
 .found .go{margin-bottom:16px}.rest>summary{color:var(--leaf)}.rest[open]>summary{border-bottom:1px solid var(--line)}
 @media(max-width:1000px){.perks,.start ol{grid-template-columns:1fr}.start li{display:grid;grid-template-columns:48px 1fr}.start li::before{grid-row:1/3;font-size:44px}.start li h3{margin-bottom:6px}.start ol{gap:22px}}
 @media(max-width:700px){.perks dl div{grid-template-columns:1fr;padding:16px 0}.start .go,.found .go{width:100%}}
+.ic-message{--i:url(/icons/message-square-text.svg)}.acts{display:flex;flex-wrap:wrap;gap:12px}.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 20px;border:1px solid currentColor;border-radius:var(--r);font-size:18px;line-height:1.25;text-decoration:none;transition:background .15s}.wa:hover{background:#ffffff1a}.start .wa:hover{background:#fff}.end .wa:hover{background:#ffffff40}
+@media(max-width:700px){.acts{flex-direction:column}.acts .go,.acts .wa{width:100%}.acts .wa{min-height:50px}}
