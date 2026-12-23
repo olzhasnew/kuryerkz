@@ -26,5 +26,5 @@ document.addEventListener('click', e => {
   const goal = a.hostname === 'reg.eda.yandex.kz' ? 'form'
     : /(^|\.)hh\.kz$|^jumys\.kaspi\.kz$/.test(a.hostname) ? 'vacancy'
     : a.pathname === '/kuryerkz.pdf' ? 'book' : ''
-  if (goal) ym(115273996, 'reachGoal', goal)
+  if (goal) ym(115273996, 'reachGoal', goal, { place: a.closest('section,form,.stick,#helpK,footer')?.className || 'other' })
 })
