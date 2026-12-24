@@ -1,6 +1,6 @@
 /*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.kz https://yastatic.net; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.kz; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.kz; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.kz https://yastatic.net https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.kz https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.kz; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.kz https://google.com https://ad.doubleclick.net https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.kz; frame-src https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
 /ride.*
   Cache-Control: public, max-age=604800

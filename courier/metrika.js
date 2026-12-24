@@ -1,6 +1,6 @@
 // Посетителям из рекламы подставляем ссылку той же кампании из кабинета партнёра.
 // Новую метку сначала создайте в partners-app.yandex.kz, затем добавьте сюда.
-const campaigns = ['kuryerkz_direct_almaty']
+const campaigns = ['kuryerkz_direct_almaty', 'kuryerkz_google']
 let campaign = new URLSearchParams(location.search).get('utm_campaign')
 try {
   if (campaigns.includes(campaign)) sessionStorage.campaign = campaign
@@ -20,6 +20,21 @@ tag.async = true
 tag.src = 'https://mc.yandex.ru/metrika/tag.js'
 document.head.append(tag)
 ym(115273996, 'init', { clickmap: false, trackLinks: true, accurateTrackBounce: true, webvisor: false })
+
+// Google Ads 974-334-5543. Тег загружаем только тем, кто пришёл с рекламы Google (сейчас или раньше)
+window.dataLayer = window.dataLayer || []
+function gtag() { dataLayer.push(arguments) }
+const fromGoogle = campaign === 'kuryerkz_google' || /[?&](gclid|gbraid|wbraid)=/.test(location.search) || document.cookie.includes('_gcl_')
+if (fromGoogle) {
+  gtag('js', new Date())
+  gtag('set', 'allow_ad_personalization_signals', false)
+  gtag('config', 'AW-18654830474')
+  const g = document.createElement('script')
+  g.async = true
+  g.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18654830474'
+  document.head.append(g)
+}
+
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]')
   if (!a) return
@@ -27,5 +42,6 @@ document.addEventListener('click', e => {
     : /(^|\.)hh\.kz$|^jumys\.kaspi\.kz$/.test(a.hostname) ? 'vacancy'
     : a.hostname === 'wa.me' ? 'whatsapp'
     : a.pathname === '/kuryerkz.pdf' ? 'book' : ''
+  if (goal === 'form' && fromGoogle) gtag('event', 'conversion', { send_to: 'AW-18654830474/iaYnCKyN99MdEIq_qL9F', value: 1, currency: 'USD', transport_type: 'beacon' })
   if (goal) ym(115273996, 'reachGoal', goal, { place: a.closest('section,form,.stick,#helpK,footer')?.className || 'other' })
 })
