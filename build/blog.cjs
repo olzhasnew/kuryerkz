@@ -15,11 +15,13 @@ for (const k of [0, 1]) {
   save(blog, '<section class="plain hero-plain"><nav class="crumbs" aria-label="' + t('Путь', 'Жол') + '"><a href="' + root + '">KuryerKZ</a> / <span>' + t('Блог', 'Блог') + '</span></nav><h1>' + t('Блог курьера', 'Курьер блогы') + '</h1><p>' + t('Как начать доставлять, что подготовить и как считать доход.', 'Жеткізуді қалай бастау, нені дайындау және табысты қалай есептеу керек.') + '</p>' + go + note + '</section>' +
     '<section class="posts">' + posts.map(p => '<article><h2><a href="' + blog + p.slug + '/">' + p[lang].title + '</a></h2><p>' + p[lang].d + '</p><p class="when">' + day(p) + '</p></article>').join('') + '</section>' + kinds + end,
     { title: t('Блог курьера: как начать работать в доставке', 'Курьер блогы: жеткізу жұмысын қалай бастауға болады'), d: t('Статьи для тех, кто хочет стать курьером в Казахстане: шаги до первой доставки, документы, транспорт, доход и расходы.', 'Қазақстанда курьер болғысы келетіндерге арналған мақалалар: алғашқы жеткізуге дейінгі қадамдар, құжаттар, көлік, табыс пен шығын.'), name: t('Блог', 'Блог') })
+  // Три статьи по кругу, чтобы на каждую вели ссылки
+  const more = p => { const i = posts.indexOf(p), l = [1, 2, 3].map(j => posts[(i + j) % posts.length]).filter((q, j, z) => q !== p && z.indexOf(q) === j); return '<h2>' + t('Читайте также', 'Тағы оқыңыз') + '</h2><ul>' + l.map(q => '<li><a href="' + blog + q.slug + '/">' + q[lang].title + '</a></li>').join('') + '</ul>' }
   for (const p of posts) {
     const x = p[lang], path = blog + p.slug + '/'
     save(path, '<section class="plain hero-plain"><nav class="crumbs" aria-label="' + t('Путь', 'Жол') + '"><a href="' + root + '">KuryerKZ</a> / <a href="' + blog + '">' + t('Блог', 'Блог') + '</a> / <span>' + x.name + '</span></nav><h1>' + x.title + '</h1><p>' + x.lead + '</p>' + go + note + '</section>' +
       '<article class="post"><p class="when">' + day(p) + '</p>' + (x.steps ? '<ol class="way">' + x.steps.map(([h, b]) => '<li><div><h2>' + h + '</h2>' + b.replace('{go}', () => go) + '</div></li>').join('') + '</ol>' : '') +
-      (x.sections || []).map(([h, b]) => '<section><h2>' + h + '</h2>' + b.replace('{go}', () => go) + '</section>').join('') + (x.no ? '<h2>' + x.noh + '</h2><ul>' + x.no.map(i => '<li>' + i + '</li>').join('') + '</ul>' : '') + '</article>' + kinds + end,
+      (x.sections || []).map(([h, b]) => '<section><h2>' + h + '</h2>' + b.replace('{go}', () => go) + '</section>').join('') + (x.no ? '<h2>' + x.noh + '</h2><ul>' + x.no.map(i => '<li>' + i + '</li>').join('') + '</ul>' : '') + more(p) + '</article>' + kinds + end,
       { title: x.title, d: x.d, name: x.name, blog, post: p })
   }
 }
