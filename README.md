@@ -1,6 +1,6 @@
 # KuryerKZ
 
-Исходный код https://kuryerkz.com (русский и казахский, 38 страниц).
+Исходный код https://kuryerkz.com (русский и казахский, 40 страниц).
 
 - `courier/` — готовый сайт, который публикуется
 - `courier.cjs`, `build/`, `jobs.json`, `area.json` — исходники страниц

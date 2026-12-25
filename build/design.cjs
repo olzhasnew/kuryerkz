@@ -112,7 +112,7 @@ for (const k of [0, 1]) for (const city of [null, ...rows]) {
 
   s = s.replace(/<nav>.*?<\/nav>/s, () => nav)
     .replace(/<main>.*<\/main>/s, () => main.replace(/(\d)–(\d+) (час|минут|сағат)/g, '$1\u2060–\u2060$2\u00a0$3'))
-    .replace(/<footer>.*<\/footer>/s, () => '<footer>' + towns + partners + '<p><a href="' + root + 'blog/">' + t('Блог: как стать курьером', 'Блог: қалай курьер болуға болады') + '</a></p><p>' + t('Вопросы о работе: ', 'Жұмыс туралы сұрақтар: ') + '<a href="https://wa.me/77000851025" target="_blank" rel="noopener">WhatsApp +7 700 085 10 25</a></p><p>' + footer + '</p></footer>')
+    .replace(/<footer>.*<\/footer>/s, () => '<footer>' + towns + partners + '<p><a href="' + root + 'blog/">' + t('Блог для курьеров', 'Курьерлерге арналған блог') + '</a></p><p>' + t('Вопросы о работе: ', 'Жұмыс туралы сұрақтар: ') + '<a href="https://wa.me/77000851025" target="_blank" rel="noopener">WhatsApp +7 700 085 10 25</a></p><p>' + footer + '</p></footer>')
     .replace(/<link rel="stylesheet" href="\/(book|helper)\.css">/g, '')
     .replace('<link rel="stylesheet" href="/site.css">', '<meta name="theme-color" content="#0f3d30"><link rel="preload" href="/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/helper.css">')
     .replace('<script defer src="/metrika.js">', '<script defer src="/picker.js"></script><script defer src="/metrika.js">')
