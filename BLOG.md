@@ -30,6 +30,11 @@
 
 База знаний: https://pro.yandex.com/kz-ru/almaty/knowledge-base/eda . Свёрнутые разделы («+») WebFetch не показывает: открывайте страницу в браузере и раскрывайте.
 
+Если облачного браузера нет (проверено 26 декабря 2026 года):
+- Прямой адрес базы может не открыться. Сначала найдите её через WebSearch с фильтром домена pro.yandex.com, откройте оглавление, потом статьи из него.
+- Иногда приходит сохранённая копия страницы: сверяйте дату «Последнее обновление» и пишите её в источнике.
+- Темы с пометкой [нужен браузер] пропускайте, если разделы свёрнуты, и берите следующую. Не додумывайте содержание по заголовкам.
+
 ## Темы
 
 Готово:
@@ -41,17 +46,17 @@
 - [x] доставка зимой: одежда, лёд, обморожение
 
 Очередь (в скобках раздел базы знаний, если есть):
-- [ ] страховка курьера: что покрывает и как получить выплату (pro-zabotu-o-kuryerakh/insurance-on-slots)
+- [ ] страховка курьера: что покрывает и как получить выплату (pro-zabotu-o-kuryerakh/insurance-on-slots) [читается без браузера]
 - [ ] мопед и электробайк: права, учёт, номер, штрафы (gov.kz, adilet, Kazinform)
-- [ ] Яндекс Байк: аренда, условия акции, как ездить (transport-deliveries/yandex-bike)
-- [ ] первая неделя курьера: слоты, старт, перерывы (sotrudnichestvo/sloty-zakazy, slovar)
-- [ ] медкнижка курьера: нужна ли и как получить (standarty-servisa/medical-book-reason; gov.kz)
-- [ ] депозит за сумку: сколько и как вернуть (sotrudnichestvo/deposit-za-sumku, standarty-servisa/termosumka-i-odezhda-s-logotipom-edy)
-- [ ] фотоконтроль без проблем (standarty-servisa/fotokontrol)
+- [ ] Яндекс Байк: аренда, условия акции, как ездить (transport-deliveries/yandex-bike) [нужен браузер]
+- [ ] первая неделя курьера: слоты, старт, перерывы (sotrudnichestvo/sloty-zakazy, slovar) [нужен браузер]
+- [ ] медкнижка курьера: нужна ли и как получить (standarty-servisa/medical-book-reason; gov.kz) [нужен браузер]
+- [ ] депозит за сумку: сколько и как вернуть (sotrudnichestvo/deposit-za-sumku, standarty-servisa/termosumka-i-odezhda-s-logotipom-edy) [читается без браузера]
+- [ ] фотоконтроль без проблем (standarty-servisa/fotokontrol) [нужен браузер]
 - [ ] чаевые: что можно и чего нельзя (dohod/kak-uvelichit-dohod, standarty-servisa/kak-obshchatsya)
-- [ ] клиент не отвечает: что делать по шагам (sotrudnichestvo/sloty-zakazy, standarty-servisa/chto-to-ne-tak)
-- [ ] за что ограничивают доступ к заказам (standarty-servisa/narusheniya, otchet-po-kachestvu)
-- [ ] когда приходят деньги и как читать отчёт (dohod/finansy-v-pro, iz-chego-sostoit-dokhod-za-dostavki)
+- [ ] клиент не отвечает: что делать по шагам (sotrudnichestvo/sloty-zakazy, standarty-servisa/chto-to-ne-tak) [нужен браузер]
+- [ ] за что ограничивают доступ к заказам (standarty-servisa/narusheniya, otchet-po-kachestvu) [читается без браузера]
+- [ ] когда приходят деньги и как читать отчёт (dohod/finansy-v-pro, iz-chego-sostoit-dokhod-za-dostavki) [читается без браузера]
 - [ ] «Адванс»: деньги до выплаты, плюсы и минусы (dohod/advans-sredstva-vschet-dost)
 - [ ] права за счёт акции: кому компенсируют обучение (transport-deliveries/compensation-for-rights, sotrudnichestvo/compensation-for-rights-rules)
 - [ ] мотокурьер: требования и расходы (transport-deliveries/moto-rules)
