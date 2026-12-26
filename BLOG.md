@@ -28,12 +28,33 @@
 4. Перечитать статью и сверить каждую цифру с источником ещё раз.
 5. Отметить тему ниже, сделать коммит и `git push origin main`. Сайт обновляется примерно за 3 минуты.
 
-База знаний: https://pro.yandex.com/kz-ru/almaty/knowledge-base/eda . Свёрнутые разделы («+») WebFetch не показывает: открывайте страницу в браузере и раскрывайте.
+База знаний: https://pro.yandex.com/kz-ru/almaty/knowledge-base/eda . Свёрнутые разделы («+») WebFetch не показывает.
 
-Если облачного браузера нет (проверено 26 декабря 2026 года):
-- Прямой адрес базы может не открыться. Сначала найдите её через WebSearch с фильтром домена pro.yandex.com, откройте оглавление, потом статьи из него.
-- Иногда приходит сохранённая копия страницы: сверяйте дату «Последнее обновление» и пишите её в источнике.
-- Темы с пометкой [нужен браузер] пропускайте, если разделы свёрнуты, и берите следующую. Не додумывайте содержание по заголовкам.
+Самый простой способ (проверен 26 декабря 2026 года): полный текст, вместе со свёрнутыми разделами, лежит в коде страницы. Из рабочей среды запустите:
+
+```bash
+kb() { for i in 1 2 3; do curl -s -m 30 "https://pro.yandex.com/kz-ru/${2:-almaty}/knowledge-base/eda/$1" | python3 -I -c '
+import sys, re, json, html
+s = sys.stdin.read(); m = re.search(r"id=\"__NEXT_DATA__\"[^>]*>(.*?)</script>", s, re.S)
+if not m: sys.exit("нет данных на странице")
+d = re.search(r"Последнее обновление</span>\s*<span[^>]*>([^<]+)", s); print("Обновлено:", d[1] if d else "?")
+def w(o):
+  if isinstance(o, dict):
+    v = o.get("values")
+    if o.get("type") and isinstance(v, dict):
+      if v.get("is_hide") or v.get("is_hidden"): return
+      for k in ("title", "text"):
+        if isinstance(v.get(k), str): print(html.unescape(re.sub(r"<[^>]+>", " ", v[k])).strip())
+    for x in o.values(): w(x)
+  elif isinstance(o, list): [w(x) for x in o]
+w(json.loads(m[1]))' && return; sleep 3; done; return 1; }
+kb sotrudnichestvo/slovar
+kb standarty-servisa/fotokontrol nur-sultan
+```
+
+- Если для Алматы пусто, добавьте второй параметр: `nur-sultan` (Астана) или `shymkent`. В статье и источнике пишите город, чья страница прочитана: условия могут отличаться.
+- Если команда всё равно ничего не даёт, найдите базу через WebSearch с фильтром домена pro.yandex.com и откройте страницу через WebFetch. Он показывает не все разделы: не додумывайте содержание по заголовкам, возьмите другую тему.
+- Всегда сверяйте дату «Последнее обновление» и пишите её в источнике.
 
 ## Темы
 
@@ -46,17 +67,17 @@
 - [x] доставка зимой: одежда, лёд, обморожение
 
 Очередь (в скобках раздел базы знаний, если есть):
-- [ ] страховка курьера: что покрывает и как получить выплату (pro-zabotu-o-kuryerakh/insurance-on-slots) [читается без браузера]
+- [ ] страховка курьера: что покрывает и как получить выплату (pro-zabotu-o-kuryerakh/insurance-on-slots)
 - [ ] мопед и электробайк: права, учёт, номер, штрафы (gov.kz, adilet, Kazinform)
-- [ ] Яндекс Байк: аренда, условия акции, как ездить (transport-deliveries/yandex-bike) [нужен браузер]
-- [ ] первая неделя курьера: слоты, старт, перерывы (sotrudnichestvo/sloty-zakazy, slovar) [нужен браузер]
-- [ ] медкнижка курьера: нужна ли и как получить (standarty-servisa/medical-book-reason; gov.kz) [нужен браузер]
-- [ ] депозит за сумку: сколько и как вернуть (sotrudnichestvo/deposit-za-sumku, standarty-servisa/termosumka-i-odezhda-s-logotipom-edy) [читается без браузера]
-- [ ] фотоконтроль без проблем (standarty-servisa/fotokontrol) [нужен браузер]
+- [ ] Яндекс Байк: аренда, условия акции, как ездить (transport-deliveries/yandex-bike)
+- [ ] первая неделя курьера: слоты, старт, перерывы (sotrudnichestvo/sloty-zakazy, slovar)
+- [ ] медкнижка курьера: нужна ли и как получить (standarty-servisa/medical-book-reason; gov.kz)
+- [ ] депозит за сумку: сколько и как вернуть (sotrudnichestvo/deposit-za-sumku, standarty-servisa/termosumka-i-odezhda-s-logotipom-edy)
+- [ ] фотоконтроль без проблем (standarty-servisa/fotokontrol)
 - [ ] чаевые: что можно и чего нельзя (dohod/kak-uvelichit-dohod, standarty-servisa/kak-obshchatsya)
-- [ ] клиент не отвечает: что делать по шагам (sotrudnichestvo/sloty-zakazy, standarty-servisa/chto-to-ne-tak) [нужен браузер]
-- [ ] за что ограничивают доступ к заказам (standarty-servisa/narusheniya, otchet-po-kachestvu) [читается без браузера]
-- [ ] когда приходят деньги и как читать отчёт (dohod/finansy-v-pro, iz-chego-sostoit-dokhod-za-dostavki) [читается без браузера]
+- [ ] клиент не отвечает: что делать по шагам (sotrudnichestvo/sloty-zakazy, standarty-servisa/chto-to-ne-tak)
+- [ ] за что ограничивают доступ к заказам (standarty-servisa/narusheniya, otchet-po-kachestvu)
+- [ ] когда приходят деньги и как читать отчёт (dohod/finansy-v-pro, iz-chego-sostoit-dokhod-za-dostavki)
 - [ ] «Адванс»: деньги до выплаты, плюсы и минусы (dohod/advans-sredstva-vschet-dost)
 - [ ] права за счёт акции: кому компенсируют обучение (transport-deliveries/compensation-for-rights, sotrudnichestvo/compensation-for-rights-rules)
 - [ ] мотокурьер: требования и расходы (transport-deliveries/moto-rules)
